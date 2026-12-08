@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kttech.pro/sitemap.xml
+Sitemap: https://kttech.io/sitemap.xml
