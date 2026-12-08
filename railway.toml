@@ -1,0 +1,13 @@
+# Config as Code da Railway. Serviço novo pode não aplicar este arquivo
+# (o formato foi descontinuado; o corte para serviços antigos é 2027-01-01).
+# O deploy não depende dele: o Dockerfile escuta $PORT. Se o projeto ainda
+# ler o toml, o healthcheck abaixo é o mesmo do container.
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+healthcheckPath = "/healthz"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
