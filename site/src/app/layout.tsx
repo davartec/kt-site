@@ -20,11 +20,26 @@ const mono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+const title = "kt. · A gente cuida da migração";
+const description =
+  "Conectores que preservam o contrato de API de crédito e Pix. Confiança de banco, ritmo de startup.";
+const siteUrl = "https://kttech.io/";
+
 export const metadata: Metadata = {
-  title: "kt. · A gente cuida da migração",
-  description:
-    "Conectores que preservam o contrato de API de crédito e Pix. Confiança de banco, ritmo de startup.",
-  metadataBase: new URL("https://kttech.io"),
+  metadataBase: new URL(siteUrl),
+  title,
+  description,
+  alternates: {
+    canonical: siteUrl,
+  },
+  openGraph: {
+    type: "website",
+    url: siteUrl,
+    siteName: "kt.",
+    title,
+    description,
+    locale: "pt_BR",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
