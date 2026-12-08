@@ -110,9 +110,14 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-soft">
-            © 2026 kt. · Confiança de banco, ritmo de startup.
-          </p>
+          <div className="min-w-0 space-y-1">
+            <p className="text-xs text-ink-soft">
+              © 2026 kt. · Confiança de banco, ritmo de startup.
+            </p>
+            <p className="max-w-full text-xs leading-relaxed text-ink-soft">
+              KT TECNOLOGIAS LTDA · CNPJ 69.134.697/0001-90
+            </p>
+          </div>
           <div className="flex flex-wrap gap-4 text-xs text-ink-soft">
             <a href="#contato" className="transition hover:text-accent-soft">
               Contato
