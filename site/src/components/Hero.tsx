@@ -11,17 +11,27 @@ export function Hero() {
     <section className="relative grid md:h-[var(--hero-h)] md:grid-cols-2">
       {/* O fundo escuro e as ondas vêm do palco em page.tsx (DarkStage). */}
       <div className="hero-panel relative flex h-[var(--panel-h)] min-w-0 items-center justify-center overflow-hidden text-papel md:absolute md:inset-y-0 md:right-0 md:h-auto md:w-1/2">
-        <p
-          role="img"
-          aria-label="kt."
-          className="hero-mark display relative pb-[0.08em] text-[clamp(10rem,22vw,20rem)] leading-none tracking-[-0.045em]"
-        >
-          kt
-          <span
-            data-kt-dot
-            className="hero-dot ml-[0.03em] inline-block size-[0.2em] rounded-full bg-accent"
-          />
-        </p>
+        <div className="relative">
+          <p
+            role="img"
+            aria-label="kt."
+            className="hero-mark display relative pb-[0.08em] text-[clamp(10rem,22vw,20rem)] leading-none tracking-[-0.045em]"
+          >
+            kt
+            <span
+              data-kt-dot
+              className="hero-dot ml-[0.03em] inline-block size-[0.2em] rounded-full bg-accent"
+            />
+          </p>
+          {/* Lema só na abertura: nasce com o "kt." e some quando o painel recolhe. */}
+          <p
+            aria-hidden
+            className="hero-tagline pointer-events-none absolute top-full left-1/2 mt-[clamp(-1.75rem,-2vw,-0.75rem)] -translate-x-1/2 whitespace-nowrap text-[clamp(1rem,2vw,1.8rem)] leading-none tracking-[-0.01em] text-papel italic"
+          >
+            Confiança de banco, ritmo de startup
+            <span className="text-accent">.</span>
+          </p>
+        </div>
       </div>
 
       <div className="hero-card mx-4 flex min-w-0 flex-col justify-center gap-7 rounded-[2rem] bg-papel px-6 py-9 text-ink md:mx-0 md:gap-8 md:rounded-none md:bg-transparent md:pt-[calc(var(--card-top)+2.5rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:pb-[calc(var(--card-bottom)+2.5rem)] md:pl-[max(1.5rem,calc((100vw-1160px)/2))]">

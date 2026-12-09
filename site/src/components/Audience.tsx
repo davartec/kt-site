@@ -7,8 +7,8 @@ const ITEMS = [
     body: "O sistema continua chamando o contrato de crédito ou de Pix que já conhece. Mudar de provedor não pede uma integração nova.",
   },
   {
-    title: "Quem acompanha a troca",
-    body: "O guia marca, rota a rota, o que passa direto, o que muda e o que ainda não existe no provedor de destino. A ativação vem depois dessa conferência.",
+    title: "Monitoramento cadastral proativo e contínuo",
+    body: "KYC, KYB e demais KYs reavaliados de forma recorrente. Toda mudança de situação gera um alerta.",
   },
   {
     title: "O modelo",
@@ -27,10 +27,6 @@ export function Audience() {
         <span
           aria-hidden
           className="absolute right-0 bottom-full hidden size-12 bg-[radial-gradient(circle_at_0_0,transparent_3rem,var(--grafite)_calc(3rem+0.5px))] lg:block"
-        />
-        <span
-          aria-hidden
-          className="absolute top-16 left-full hidden size-12 bg-[radial-gradient(circle_at_100%_100%,transparent_3rem,var(--grafite)_calc(3rem+0.5px))] lg:block"
         />
         <Products />
       </div>

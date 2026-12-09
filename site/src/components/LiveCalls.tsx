@@ -14,7 +14,8 @@ const CALLS = [
   { method: "GET", route: "/boletos/{id}", ms: 36 },
 ];
 
-const VISIBLE = 12;
+// Cinco linhas legíveis; as demais ficam sob a máscara, onde a saída não aparece.
+const VISIBLE = 9;
 const EVERY_MS = 1900;
 const TRAVEL_S = 1.3;
 
@@ -70,7 +71,7 @@ export function LiveCalls() {
       aria-label="Simulação: chamadas no contrato atual passam pelo conector KT e voltam com a mesma resposta"
       className="relative min-w-0 flex-1 font-mono text-on-dark-soft"
     >
-      <ul className="h-[calc(5*3.75rem)] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_30%,transparent_95%)] lg:absolute lg:inset-0 lg:h-auto">
+      <ul className="h-[calc(4*4.25rem)] overflow-hidden [mask-image:linear-gradient(to_bottom,#000_55%,transparent_90%)] lg:absolute lg:inset-0 lg:h-auto">
         <AnimatePresence initial={false}>
           {rows.map((row, index) => (
             <motion.li
@@ -80,13 +81,13 @@ export function LiveCalls() {
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9, ease: EASE }}
-              className="flex h-[3.75rem] items-center gap-2.5 sm:gap-5"
+              className="flex h-[4.25rem] items-center gap-2.5 sm:gap-6 lg:h-[6.5rem]"
             >
-              <span className="w-9 flex-none text-[11px] tracking-[0.06em] text-pedra">
+              <span className="w-9 flex-none text-[11px] tracking-[0.06em] text-pedra sm:w-12 sm:text-[14px]">
                 {row.call.method}
               </span>
               <span
-                className={`flex-none text-[13px] transition-colors duration-700 sm:text-[1.05rem] ${
+                className={`flex-none text-[15px] transition-colors duration-700 sm:text-[1.5rem] ${
                   index === 0 ? "text-papel" : "text-on-dark-soft"
                 }`}
               >
@@ -108,7 +109,7 @@ export function LiveCalls() {
                   />
                 )}
               </span>
-              <span className="relative h-5 w-[5.25rem] flex-none text-right text-[11px] sm:w-[5.75rem] leading-5 tabular-nums sm:text-[13px]">
+              <span className="relative h-6 w-[5.25rem] flex-none text-right text-[11px] leading-6 tabular-nums sm:w-[7.5rem] sm:text-[16px]">
                 <motion.span
                   className="absolute inset-0 text-pedra"
                   initial={false}

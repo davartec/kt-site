@@ -11,7 +11,12 @@ const FOV = 30;
 const DISTANCE = 10;
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
-const easeOut = (value: number) => 1 - Math.pow(1 - value, 3);
+const smooth = (value: number) =>
+  value < 0.5 ? 4 * value * value * value : 1 - Math.pow(-2 * value + 2, 3) / 2;
+
+// Entrada: as linhas se desenham devagar e os pulsos acendem depois, aos poucos.
+const INTRO_S = 2.6;
+const PULSE_FADE_S = 1;
 
 /**
  * Seu sistema ⇄ conector KT ⇄ provedor financeiro.
@@ -135,15 +140,23 @@ export function FlowScene() {
       };
 
       let intro = reduce ? 1 : 0;
+      let pulseIn = reduce ? 1 : 0;
+      if (!reduce) host.style.opacity = "0";
       let visible = false;
       let raf = 0;
       let last = 0;
       const pointer = { x: 0, y: 0 };
 
       const render = (dt: number) => {
-        if (visible && intro < 1) intro = Math.min(1, intro + dt / 2.2);
-        const leftIn = easeOut(clamp01(intro * 2));
-        const rightIn = easeOut(clamp01(intro * 2 - 1));
+        if (visible && intro < 1) {
+          intro = Math.min(1, intro + dt / INTRO_S);
+          host.style.opacity = String(smooth(clamp01(intro / 0.4)));
+        }
+        if (intro >= 1 && pulseIn < 1) pulseIn = Math.min(1, pulseIn + dt / PULSE_FADE_S);
+        // Os dois lados se sobrepõem: o direito começa antes de o esquerdo terminar.
+        const leftIn = smooth(clamp01(intro / 0.62));
+        const rightIn = smooth(clamp01((intro - 0.38) / 0.62));
+        const glow = smooth(pulseIn);
         for (const pair of lines) {
           pair.left.geometry.setDrawRange(0, Math.ceil(leftIn * (SEGMENTS + 1)));
           pair.right.geometry.setDrawRange(0, Math.ceil(rightIn * (SEGMENTS + 1)));
@@ -156,11 +169,11 @@ export function FlowScene() {
             const time = pulse.t - s * 0.002;
             const t = pulse.back ? 1 - Math.max(0, time) : Math.max(0, time);
             const at = p * TRAIL + s;
-            const shown = time >= 0 && (t < 0.5 ? leftIn >= 1 : rightIn >= 1);
+            const shown = time >= 0;
             const point = sample(pulse, Math.min(0.9999, t));
             positions.set([point.x, point.y, point.z], at * 3);
             const color = t < 0.5 ? ink : blue;
-            const alpha = shown ? (s === 0 ? 1 : 0.5 * (1 - s / TRAIL)) : 0;
+            const alpha = shown ? glow * (s === 0 ? 1 : 0.5 * (1 - s / TRAIL)) : 0;
             colors.set([color.r, color.g, color.b, alpha], at * 4);
           }
         }
@@ -215,7 +228,7 @@ export function FlowScene() {
           if (visible) start();
           else stop();
         },
-        { threshold: 0.15 },
+        { threshold: 0.35 },
       );
       watcher.observe(host);
       if (!reduce) window.addEventListener("pointermove", onPointer, { passive: true });

@@ -30,7 +30,7 @@ export function Nav() {
           href="mailto:contato@kttech.io"
           className="btn ml-auto min-h-11 bg-papel px-5 text-sm text-grafite hover:bg-accent"
         >
-          Falar com a KT
+          Fale conosco
         </a>
       </div>
     </header>

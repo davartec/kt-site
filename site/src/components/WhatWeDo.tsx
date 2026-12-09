@@ -1,4 +1,3 @@
-import { About } from "./About";
 import { FlowScene } from "./FlowScene";
 import { Reveal } from "./Reveal";
 
@@ -36,13 +35,12 @@ export function WhatWeDo() {
             <p
               role="img"
               aria-label="kt."
-              className="display flex size-[112px] items-center justify-center rounded-full bg-papel pb-1 text-grafite text-[42px] transition-transform duration-500 ease-out hover:scale-110"
+              className="kt-pulse display flex size-[136px] items-center justify-center rounded-full bg-papel pb-1 text-grafite text-[51px] transition-transform duration-500 ease-out hover:scale-110"
             >
               kt<span className="text-accent">.</span>
             </p>
           </Reveal>
         </div>
-        <About />
       </div>
     </section>
   );

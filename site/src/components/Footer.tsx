@@ -10,11 +10,11 @@ export function Footer() {
   return (
     <footer className="border-t border-papel/15">
       <div className="shell flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pt-9 pb-11">
-        <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
           <a
             href="#topo"
             aria-label="kt. voltar ao topo"
-            className="display text-3xl leading-none"
+            className="display text-[42px] leading-none"
           >
             kt<span className="text-accent">.</span>
           </a>

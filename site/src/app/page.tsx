@@ -1,3 +1,4 @@
+import { About } from "@/components/About";
 import { Audience } from "@/components/Audience";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
@@ -12,12 +13,13 @@ export default function Home() {
   return (
     <div id="topo" className="relative flex min-h-full flex-col overflow-x-clip">
       <main className="flex-1">
-        {/* Palco escuro: metade direita do hero + faixa "O que fazemos",
-            com um único fundo e as mesmas ondas por baixo dos dois. */}
+        {/* Palco escuro: metade direita do hero + a frase "Seu sistema aponta
+            para KT", com um único fundo e as mesmas ondas por baixo dos dois. */}
         <div className="dark-stage">
           <HeroRings />
           <div aria-hidden className="stage-card" />
           <Hero />
+          <About />
         </div>
         <WhatWeDo />
         <HowItWorks />

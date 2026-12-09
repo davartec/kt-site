@@ -52,10 +52,14 @@ export function HowItWorks() {
 
       {/* Cartão escuro na borda direita, do tamanho do cartão claro do hero.
           Embaixo ele emenda no bloco escuro de Crédito, Pix e Fluxo. */}
-      <div className="mx-4 flex min-w-0 flex-col gap-8 rounded-[2rem] bg-grafite px-6 py-10 lg:mx-0 lg:h-auto lg:min-h-[calc(max(100svh,42rem)-9.5rem)] lg:gap-10 lg:self-stretch lg:rounded-none lg:rounded-tl-[3rem] lg:py-14 lg:pr-[max(1.5rem,calc((100vw-1160px)/2))] lg:pl-16">
+      <div className="relative mx-4 flex min-w-0 flex-col gap-8 rounded-[2rem] bg-grafite px-6 py-10 lg:mx-0 lg:h-auto lg:min-h-[calc(max(100svh,42rem)-9.5rem)] lg:gap-10 lg:self-stretch lg:rounded-none lg:rounded-tl-[3rem] lg:py-14 lg:pr-[max(1.5rem,calc((100vw-1160px)/2))] lg:pl-16">
+        <span
+          aria-hidden
+          className="absolute bottom-0 left-0 z-10 hidden size-12 translate-y-full bg-[radial-gradient(circle_at_100%_100%,transparent_3rem,var(--grafite)_calc(3rem+0.5px))] lg:block"
+        />
         <Reveal className="@container w-full">
           <p className="display whitespace-nowrap text-[clamp(1.25rem,9cqi,3rem)] leading-none text-papel">
-            É fácil, rápido e seguro<span className="font-semibold text-accent">!</span>
+            É fácil, rápido e seguro
           </p>
         </Reveal>
         <Reveal delay={0.2} className="flex min-w-0 flex-1">
