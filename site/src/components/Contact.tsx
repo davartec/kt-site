@@ -1,47 +1,52 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { EASE, Reveal } from "./Reveal";
+import { SplitTitle } from "./SplitTitle";
 
 export function Contact() {
+  const reduce = useReducedMotion();
+
   return (
-    <section id="contato" className="pb-10 pt-10 sm:pb-16 sm:pt-14">
-      <div className="section-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-[1.75rem] border border-line bg-[radial-gradient(circle_at_top_right,rgba(47,75,255,0.22),transparent_42%),linear-gradient(160deg,#18191d,#111214)] px-6 py-12 sm:px-10 sm:py-16"
-        >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-[18%] grid-cols-[5fr_4fr] sm:grid"
+    <section id="contato" className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="absolute inset-y-0 right-0 grid w-[min(14vw,150px)] grid-cols-[5fr_4fr]"
+      >
+        {["bg-accent", "bg-ceu"].map((color, index) => (
+          <motion.span
+            key={color}
+            className={`origin-top ${color}`}
+            initial={reduce ? false : { scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 1.3, delay: index * 0.15, ease: EASE }}
+          />
+        ))}
+      </div>
+      <div className="shell py-[clamp(5rem,10vw,9rem)]">
+        <div className="flex flex-col gap-6 pr-[min(14vw,150px)]">
+          <Reveal>
+            <p className="eyebrow !text-accent">Contato</p>
+          </Reveal>
+          <SplitTitle
+            className="display text-[clamp(2.5rem,6vw,5.25rem)] leading-none tracking-[-0.04em]"
+            text="Escreva para a KT."
+          />
+          <Reveal delay={0.2}>
+            <p className="max-w-[480px] text-lg leading-[1.6] text-on-dark-soft">
+              A conversa começa pelo que a sua integração já faz hoje.
+            </p>
+          </Reveal>
+          <Reveal delay={0.35} className="self-start">
+          <a
+            href="mailto:contato@kttech.io"
+            className="link-arrow mt-4 min-h-12 border-b border-papel pb-1.5 text-[clamp(1.25rem,2.4vw,1.875rem)] !font-medium tracking-[-0.01em] transition-colors hover:border-accent hover:text-accent"
           >
-            <span className="bg-cobalto/90" />
-            <span className="bg-ceu/90" />
-          </div>
-
-          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:pr-28">
-            <div>
-              <p className="eyebrow">Contato</p>
-              <h2 className="mt-3 max-w-xl font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.75rem] sm:leading-[1.05]">
-                Escreva para a KT.
-              </h2>
-              <p className="mt-4 max-w-lg text-base leading-relaxed text-ink-soft">
-                A conversa começa pelo que a sua integração já faz hoje.
-              </p>
-            </div>
-
-            <div className="flex flex-col items-start gap-3 lg:items-end">
-              <a href="mailto:contato@kttech.io" className="btn-primary">
-                contato@kttech.io
-              </a>
-              <a href="#como-funciona" className="btn-ghost">
-                Ver como funciona
-              </a>
-            </div>
-          </div>
-        </motion.div>
+            contato@kttech.io <span aria-hidden>→</span>
+          </a>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

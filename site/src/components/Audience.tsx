@@ -1,54 +1,39 @@
-"use client";
+import { Reveal, Rule } from "./Reveal";
+import { SplitTitle } from "./SplitTitle";
 
-import { motion } from "framer-motion";
+const ITEMS = [
+  {
+    title: "Quem já tem a integração",
+    body: "O sistema continua chamando o contrato de crédito ou de Pix que já conhece. Mudar de provedor não pede uma integração nova.",
+  },
+  {
+    title: "Quem acompanha a troca",
+    body: "O guia marca, rota a rota, o que passa direto, o que muda e o que ainda não existe no provedor de destino. A ativação vem depois dessa conferência.",
+  },
+];
 
 export function Audience() {
   return (
-    <section id="para-quem" className="relative py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
-      <div className="section-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.55 }}
-        >
+    <section id="para-quem" className="shell flex flex-col gap-14 pt-[clamp(1rem,3vw,3rem)]">
+      <div className="flex flex-col gap-5">
+        <Reveal>
           <p className="eyebrow">Para quem</p>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.5rem] sm:leading-[1.05]">
-            Feito para quem já está no jogo — e para quem acompanha a troca.
-          </h2>
-        </motion.div>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {[
-            {
-              title: "Quem já tem a integração",
-              body: "O sistema continua chamando o contrato de crédito ou de Pix que já conhece. Mudar de provedor não pede uma integração nova.",
-            },
-            {
-              title: "Quem acompanha a troca",
-              body: "O guia marca, rota a rota, o que passa direto, o que muda e o que ainda não existe no provedor de destino. A ativação vem depois dessa conferência.",
-            },
-          ].map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="panel p-6 sm:p-8"
-            >
-              <div className="mb-4 flex items-center gap-2">
-                <span className="status-dot" />
-                <span className="text-sm text-accent-soft">0{index + 1}</span>
-              </div>
-              <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
-                {item.body}
-              </p>
-            </motion.article>
+        </Reveal>
+        <SplitTitle
+          className="h2 max-w-[900px]"
+          text="Feito para quem já está no jogo, e para quem acompanha a troca."
+        />
+      </div>
+      <div>
+        <Rule />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-20">
+          {ITEMS.map((item, index) => (
+            <Reveal key={item.title} delay={index * 0.12} className="hover-row border-b border-linha">
+              <article className="flex flex-col gap-3.5 pt-8 pb-10">
+                <h3 className="display text-[1.75rem]">{item.title}</h3>
+                <p className="max-w-[460px] leading-[1.65] text-ink-3">{item.body}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>
