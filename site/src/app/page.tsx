@@ -11,7 +11,7 @@ import { WhatWeDo } from "@/components/WhatWeDo";
 
 export default function Home() {
   return (
-    <div id="topo" className="relative flex min-h-full flex-col overflow-x-clip">
+    <div id="topo" className="relative flex min-h-full flex-col">
       <main className="flex-1">
         {/* Palco escuro: metade direita do hero + a frase "Seu sistema aponta
             para KT", com um único fundo e as mesmas ondas por baixo dos dois. */}

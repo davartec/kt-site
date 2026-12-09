@@ -17,17 +17,25 @@ const ITEMS = [
 ];
 
 const MARK =
-  "pointer-events-none absolute bottom-0 whitespace-nowrap font-medium tracking-[0.08em] text-accent uppercase text-[0.95rem] sm:text-[1.0625rem]";
+  "min-w-0 font-medium leading-tight tracking-[0.06em] text-accent uppercase text-[clamp(0.72rem,2.5vw,0.95rem)] min-[1100px]:pointer-events-none min-[1100px]:absolute min-[1100px]:bottom-0 min-[1100px]:whitespace-nowrap min-[1100px]:text-[1.0625rem] min-[1100px]:tracking-[0.08em]";
 
 export function WhatWeDo() {
   return (
     <section id="sobre" className="flex scroll-mt-24 flex-col">
       {/* O fluxo continua no escuro; o claro volta em "Como funciona". */}
       <div className="flex flex-col bg-grafite pt-8 pb-[clamp(4rem,8vw,7rem)] text-papel">
-        <div className="relative mb-3 h-8">
-          <span className={`${MARK} left-[11%] -translate-x-1/2`}>Seu sistema</span>
-          <span className={`${MARK} left-1/2 -translate-x-1/2`}>Conector KT</span>
-          <span className={`${MARK} right-[11%] translate-x-1/2`}>Provedor financeiro</span>
+        {/* Abaixo de 1100px o texto centrado em 11% e 89% sai da tela e
+            se sobrepõe. Três colunas mantêm os rótulos inteiros. */}
+        <div className="mb-3 grid grid-cols-3 items-end gap-x-2 px-3 min-[1100px]:relative min-[1100px]:block min-[1100px]:h-8 min-[1100px]:px-0">
+          <span className={`${MARK} text-left min-[1100px]:left-[11%] min-[1100px]:-translate-x-1/2`}>
+            Seu sistema
+          </span>
+          <span className={`${MARK} text-center min-[1100px]:left-1/2 min-[1100px]:-translate-x-1/2`}>
+            Conector KT
+          </span>
+          <span className={`${MARK} text-right min-[1100px]:right-[11%] min-[1100px]:translate-x-1/2`}>
+            Provedor financeiro
+          </span>
         </div>
         <div className="relative h-[clamp(280px,34vw,460px)]">
           <FlowScene />
