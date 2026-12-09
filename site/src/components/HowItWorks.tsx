@@ -1,86 +1,70 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { HeroVideoMock } from "./HeroVideoMock";
+import { LiveCalls } from "./LiveCalls";
+import { Reveal } from "./Reveal";
 
 const STEPS = [
   {
     n: "01",
     title: "O contrato permanece",
-    body: "Troque a URL base e o token. O resto continua. Rotas, dados, erros e avisos seguem os que o sistema já conhece.",
+    body: "Troque a URL base e o token. O resto continua igual.",
   },
   {
     n: "02",
     title: "Cada rota é testada antes",
-    body: "O conector sobe com um provedor simulado, sem a credencial de produção. Dá para ler o guia e percorrer o fluxo antes de apontar para o provedor de verdade.",
+    body: "Um provedor simulado deixa percorrer o fluxo antes de ligar o tráfego.",
   },
   {
     n: "03",
     title: "A mesma chamada, a mesma resposta",
-    body: "Se a operação chega de novo, a resposta é a mesma. Se a resposta do provedor se perde no caminho, o conector procura o que já foi criado antes de abrir outro.",
+    body: "Se a operação chega de novo, nada é criado em dobro.",
   },
 ];
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" className="relative py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
-      <div className="section-shell">
-        <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.55 }}
-            className="max-w-xl"
-          >
-            <p className="eyebrow">Como funciona</p>
-            <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.5rem] sm:leading-[1.05]">
-              Três coisas, sempre na mesma ordem.
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-              Sem pressa para ligar o tráfego. O conector recebe a chamada,
-              traduz e devolve no contrato que o sistema já conhece.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="relative"
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -inset-10 -z-10 rounded-[2rem] bg-[radial-gradient(circle_at_center,rgba(70,72,78,0.45),rgba(47,75,255,0.14)_45%,transparent_70%)] blur-[56px]"
-            />
-            <HeroVideoMock />
-          </motion.div>
-        </div>
-
-        <ol className="mt-14 space-y-0">
+    <section
+      id="como-funciona"
+      className="grid items-center gap-y-12 pt-[clamp(3rem,6vw,5rem)] pb-[clamp(4rem,9vw,8rem)] lg:grid-cols-2 lg:items-stretch lg:pb-0"
+    >
+      <div className="flex flex-col justify-center pr-6 pl-[max(1.5rem,calc((100vw-1160px)/2))] lg:h-full lg:pr-16 lg:pb-[calc(clamp(3rem,6vw,5rem)+4rem)] lg:pt-[clamp(2rem,4vw,3.5rem)]">
+        <ol className="flex flex-col justify-between gap-y-4 lg:flex-1 lg:gap-y-0">
           {STEPS.map((step, index) => (
-            <motion.li
-              key={step.n}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.5, delay: index * 0.05 }}
-              className="grid gap-3 border-t border-line py-8 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-8"
-            >
-              <p className="font-mono text-sm text-accent-soft">{step.n}</p>
-              <div className="min-w-0">
-                <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-                  {step.title}
-                </h3>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
-                  {step.body}
-                </p>
-              </div>
-            </motion.li>
+            <li key={step.n}>
+              <Reveal
+                delay={index * 0.12}
+                className="flex items-start gap-7 py-5 sm:gap-10 lg:py-8"
+              >
+                <span className="display w-[1.5em] flex-none text-[clamp(3.25rem,5.6vw,5rem)] leading-[0.85] text-accent">
+                  {step.n}
+                </span>
+                <div className="flex flex-col gap-2.5 pt-1">
+                  <h3 className="display text-[clamp(1.75rem,2.2vw,2.25rem)] leading-[1.12]">
+                    {step.title}
+                  </h3>
+                  <p className="max-w-[28ch] text-[1.125rem] leading-[1.55] text-ink-3">
+                    {step.body}
+                  </p>
+                </div>
+              </Reveal>
+            </li>
           ))}
         </ol>
+      </div>
+
+      {/* Cartão escuro na borda direita, do tamanho do cartão claro do hero.
+          Embaixo ele emenda no bloco escuro de Crédito, Pix e Fluxo. */}
+      <div className="relative mx-4 flex min-w-0 flex-col gap-8 rounded-[2rem] bg-grafite px-6 py-10 lg:mx-0 lg:h-auto lg:min-h-[calc(max(100svh,42rem)-9.5rem)] lg:gap-10 lg:self-stretch lg:rounded-none lg:rounded-tl-[3rem] lg:py-14 lg:pr-[max(1.5rem,calc((100vw-1160px)/2))] lg:pl-16">
+        <span
+          aria-hidden
+          className="absolute bottom-0 left-0 z-10 hidden size-12 translate-y-full bg-[radial-gradient(circle_at_100%_100%,transparent_3rem,var(--grafite)_calc(3rem+0.5px))] lg:block"
+        />
+        <Reveal className="@container w-full">
+          <p className="display whitespace-nowrap text-[clamp(1.25rem,9cqi,3rem)] leading-none text-papel">
+            É fácil, rápido e seguro
+          </p>
+        </Reveal>
+        <Reveal delay={0.2} className="flex min-w-0 flex-1">
+          <LiveCalls />
+        </Reveal>
       </div>
     </section>
   );

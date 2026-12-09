@@ -1,67 +1,67 @@
-"use client";
+import { FlowScene } from "./FlowScene";
+import { Reveal } from "./Reveal";
 
-import { motion } from "framer-motion";
+const ITEMS = [
+  {
+    title: "CaaS",
+    body: "Simulação, proposta, assinatura, liberação e muito mais. O conector recebe no contrato que o integrador já usa e responde no mesmo formato.",
+  },
+  {
+    title: "BaaS",
+    body: "Chaves, transferência, QR Code, recebimento, devolução, boletos, cobrança por Pix e muito mais. O conector recebe no contrato que o integrador já usa e responde no mesmo formato.",
+  },
+  {
+    title: "KYs",
+    body: "Serviços de KYC, KYB, KYE, KYS e KYP. A conferência cadastral de pessoas e empresas para a sua operação seguir com segurança e compliance, de acordo com sua necessidade e o modelo do provedor.",
+  },
+];
+
+const MARK =
+  "pointer-events-none absolute bottom-0 whitespace-nowrap font-medium tracking-[0.08em] text-accent uppercase text-[0.95rem] sm:text-[1.0625rem]";
 
 export function WhatWeDo() {
   return (
-    <section id="o-que-fazemos" className="relative py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
-      <div className="section-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.55 }}
-          className="max-w-2xl"
-        >
-          <p className="eyebrow">O que fazemos</p>
-          <h2 className="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.5rem] sm:leading-[1.05]">
-            O contrato permanece. Muda o endereço.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-ink-soft sm:text-lg">
-            O software da KT fica entre o sistema de quem integra e o provedor
-            financeiro. Traduz a chamada, devolve no formato que o sistema já
-            espera.
-          </p>
-        </motion.div>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {[
-            {
-              title: "Crédito",
-              body: "Simulação, proposta, assinatura, liberação, boletos e cobrança por Pix. O conector recebe no contrato que o integrador já usa e responde no mesmo formato.",
-            },
-            {
-              title: "Pix",
-              body: "Chaves, transferência, QR Code, recebimento, devolução e os avisos que o sistema já espera. Separa o que passa direto e o que o destino ainda não cobre.",
-            },
-            {
-              title: "Fluxo",
-              body: "Contrato in → tradução KT → provedor out. Crédito e Pix no destino, com a mesma superfície de API na entrada.",
-            },
-          ].map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="panel p-6 sm:p-7"
+    <section id="sobre" className="flex scroll-mt-24 flex-col">
+      {/* O fluxo continua no escuro; o claro volta em "Como funciona". */}
+      <div className="flex flex-col bg-grafite pt-8 pb-[clamp(4rem,8vw,7rem)] text-papel">
+        <div className="relative mb-3 h-8">
+          <span className={`${MARK} left-[11%] -translate-x-1/2`}>Seu sistema</span>
+          <span className={`${MARK} left-1/2 -translate-x-1/2`}>Conector KT</span>
+          <span className={`${MARK} right-[11%] translate-x-1/2`}>Provedor financeiro</span>
+        </div>
+        <div className="relative h-[clamp(280px,34vw,460px)]">
+          <FlowScene />
+          <Reveal className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <p
+              role="img"
+              aria-label="kt."
+              className="kt-pulse display flex size-[136px] items-center justify-center rounded-full bg-papel pb-1 text-grafite text-[51px] transition-transform duration-500 ease-out hover:scale-110"
             >
-              <div className="flex items-center gap-2">
-                <span className="status-dot" />
-                <p className="font-mono text-xs text-accent-soft">0{index + 1}</p>
-              </div>
-              <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-soft sm:text-base">
-                {item.body}
-              </p>
-            </motion.article>
-          ))}
+              kt<span className="text-accent">.</span>
+            </p>
+          </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+/** CaaS, BaaS e KYs: o que a KT cobre, em linhas sobre o escuro. */
+export function Products() {
+  return (
+    <div>
+      {ITEMS.map((item, index) => (
+        <Reveal
+          key={item.title}
+          delay={index * 0.12}
+          className={`hover-row border-papel/15 ${index ? "border-t" : ""}`}
+        >
+          <article className="grid gap-x-10 gap-y-2.5 py-8 sm:grid-cols-[9.5rem_1fr]">
+            <h3 className="display text-[1.625rem] leading-[1.1]">{item.title}</h3>
+            <p className="max-w-[40ch] text-[0.97rem] leading-[1.65] text-on-dark-soft">{item.body}</p>
+          </article>
+        </Reveal>
+      ))}
+    </div>
   );
 }

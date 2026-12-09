@@ -1,56 +1,52 @@
-"use client";
+import { Reveal } from "./Reveal";
+import { Products } from "./WhatWeDo";
 
-import { motion } from "framer-motion";
+const ITEMS = [
+  {
+    title: "Quem já tem a integração",
+    body: "O sistema continua chamando o contrato de crédito ou de Pix que já conhece. Mudar de provedor não pede uma integração nova.",
+  },
+  {
+    title: "Monitoramento cadastral proativo e contínuo",
+    body: "KYC, KYB e demais KYs reavaliados de forma recorrente. Toda mudança de situação gera um alerta.",
+  },
+  {
+    title: "O modelo",
+    body: "O integrador passa a chamar o conector no lugar do endereço antigo. A KT constrói e opera esse serviço, em crédito e em Pix, do mesmo jeito: o contrato na entrada, a tradução no meio, o provedor na saída.",
+  },
+];
 
+/** Metade escura com Crédito, Pix e Fluxo; metade clara com para quem serve. */
 export function Audience() {
   return (
-    <section id="para-quem" className="relative py-20 sm:py-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-line to-transparent" />
-      <div className="section-shell">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.55 }}
-        >
-          <p className="eyebrow">Para quem</p>
-          <h2 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-[2.5rem] sm:leading-[1.05]">
-            Feito para quem já está no jogo — e para quem acompanha a troca.
-          </h2>
-        </motion.div>
+    <section className="relative grid lg:-mt-16 lg:grid-cols-2 lg:pb-[clamp(3rem,6vw,5rem)]">
+      {/* Metade escura: sobe 4rem por baixo do cartão das chamadas e forma com
+          ele uma peça só; as duas curvas côncavas fazem a emenda. Embaixo fecha
+          arredondada, com um respiro claro antes do Contato. */}
+      <div className="flex flex-col justify-center relative rounded-t-[2rem] bg-grafite py-[clamp(3rem,7vw,6rem)] pr-6 pl-[max(1.5rem,calc((100vw-1160px)/2))] text-papel lg:h-[calc(max(100svh,42rem)-9.5rem)] lg:rounded-none lg:rounded-br-[3rem] lg:pr-16">
+        <span
+          aria-hidden
+          className="absolute right-0 bottom-full hidden size-12 bg-[radial-gradient(circle_at_0_0,transparent_3rem,var(--grafite)_calc(3rem+0.5px))] lg:block"
+        />
+        <Products />
+      </div>
 
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {[
-            {
-              title: "Quem já tem a integração",
-              body: "O sistema continua chamando o contrato de crédito ou de Pix que já conhece. Mudar de provedor não pede uma integração nova.",
-            },
-            {
-              title: "Quem acompanha a troca",
-              body: "O guia marca, rota a rota, o que passa direto, o que muda e o que ainda não existe no provedor de destino. A ativação vem depois dessa conferência.",
-            },
-          ].map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.45, delay: index * 0.06 }}
-              className="panel p-6 sm:p-8"
-            >
-              <div className="mb-4 flex items-center gap-2">
-                <span className="status-dot" />
-                <span className="text-sm text-accent-soft">0{index + 1}</span>
-              </div>
-              <h3 className="font-display text-2xl font-semibold tracking-tight text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft sm:text-base">
-                {item.body}
-              </p>
-            </motion.article>
-          ))}
-        </div>
+      <div
+        id="para-quem"
+        className="scroll-mt-24 py-[clamp(4rem,8vw,7rem)] lg:flex lg:min-h-[calc(max(100svh,42rem)-9.5rem)] lg:flex-col lg:justify-center lg:pt-16 lg:pb-0 pr-[max(1.5rem,calc((100vw-1160px)/2))] pl-6 max-lg:bg-papel lg:pl-16"
+      >
+        {ITEMS.map((item, index) => (
+          <Reveal
+            key={item.title}
+            delay={index * 0.12}
+            className={`hover-row border-linha ${index ? "border-t" : ""}`}
+          >
+            <article className="grid gap-x-10 gap-y-3 py-9 sm:grid-cols-[12rem_1fr] lg:py-7">
+              <h3 className="display text-[1.5rem] leading-[1.15]">{item.title}</h3>
+              <p className="text-[1.0625rem] leading-[1.6] text-ink-3">{item.body}</p>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

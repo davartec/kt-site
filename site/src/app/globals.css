@@ -9,309 +9,480 @@
   --cobalto-claro: #8fa4ff;
   --pedra: #8d8a82;
   --linha: #e5e1d8;
-  --branco: #ffffff;
 
-  --ink: var(--papel);
-  --ink-soft: #b8b5ae;
-  --paper: var(--grafite);
-  --paper-deep: #0c0d10;
-  --surface: #18191d;
-  --surface-2: #1e1f24;
-  --accent: var(--cobalto);
-  --accent-soft: var(--cobalto-claro);
-  --accent-deep: #243de0;
-  --blue: var(--cobalto);
-  --blue-deep: #243de0;
-  --cyan: var(--ceu);
-  --lime: var(--cobalto-claro);
-  --line: rgba(246, 244, 239, 0.12);
-  --glass: rgba(17, 18, 20, 0.55);
-  --player: #0e0f12;
-  --player-panel: #17181c;
-  --glow-accent: rgba(47, 75, 255, 0.28);
-  --glow-ceu: rgba(195, 208, 255, 0.14);
+  /* O acento do site é o azul do ponto da logo. */
+  --accent: var(--cobalto-claro);
+  --accent-hover: #a9b9ff;
+  --ink: var(--grafite);
+  --ink-2: #3b3934;
+  --ink-3: #55524b;
+  --on-dark-soft: #b8b5ae;
 }
 
 @theme inline {
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-paper: var(--paper);
-  --color-paper-deep: var(--paper-deep);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-accent-deep: var(--accent-deep);
-  --color-blue: var(--blue);
-  --color-blue-deep: var(--blue-deep);
-  --color-cyan: var(--cyan);
-  --color-lime: var(--lime);
-  --color-ceu: var(--ceu);
-  --color-pedra: var(--pedra);
-  --color-line: var(--line);
-  --color-glass: var(--glass);
-  --color-player: var(--player);
-  --color-player-panel: var(--player-panel);
   --color-grafite: var(--grafite);
   --color-papel: var(--papel);
-  --color-cobalto: var(--cobalto);
-}
-
-* {
-  box-sizing: border-box;
+  --color-ceu: var(--ceu);
+  --color-pedra: var(--pedra);
+  --color-linha: var(--linha);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --font-display: var(--font-fraunces), Georgia, serif;
+  /* Texto e rótulos usam a mesma Fraunces da logo. */
+  --font-sans: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-fraunces), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
   margin: 0;
-  min-height: 100%;
+  background: var(--papel);
   color: var(--ink);
-  background:
-    radial-gradient(900px 500px at 85% 0%, rgba(47, 75, 255, 0.16), transparent 55%),
-    radial-gradient(700px 420px at 5% 25%, rgba(141, 138, 130, 0.12), transparent 50%),
-    linear-gradient(180deg, #0e0f12 0%, var(--grafite) 40%, #0a0b0e 100%);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--cobalto) 45%, black);
-  color: white;
+  background: var(--ceu);
+  color: var(--grafite);
 }
 
-.haze {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
-.haze__blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.5;
-  will-change: transform;
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
-.haze__blob--a {
-  width: min(80vw, 860px);
-  height: min(80vw, 860px);
-  top: -20%;
-  right: -16%;
-  background: radial-gradient(circle, rgba(70, 72, 78, 0.7) 0%, rgba(47, 75, 255, 0.16) 42%, transparent 70%);
+@layer components {
+  .shell {
+    width: min(1160px, calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 0.5625rem;
+    height: 0.5625rem;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  /* Passagens longas e suaves entre Papel e Grafite. */
+  .dark-tail {
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 64%,
+      rgb(0 0 0 / 0.9) 70%,
+      rgb(0 0 0 / 0.72) 76%,
+      rgb(0 0 0 / 0.5) 82%,
+      rgb(0 0 0 / 0.3) 87%,
+      rgb(0 0 0 / 0.14) 92%,
+      rgb(0 0 0 / 0.04) 96%,
+      transparent 100%
+    );
+  }
+
+  .fade-to-dark,
+  .fade-to-light {
+    height: clamp(3rem, 6vw, 5.5rem);
+    background: linear-gradient(
+      var(--fade-direction),
+      rgb(17 18 20 / 0) 0%,
+      rgb(17 18 20 / 0.04) 14%,
+      rgb(17 18 20 / 0.13) 28%,
+      rgb(17 18 20 / 0.28) 42%,
+      rgb(17 18 20 / 0.48) 55%,
+      rgb(17 18 20 / 0.68) 67%,
+      rgb(17 18 20 / 0.84) 78%,
+      rgb(17 18 20 / 0.95) 89%,
+      rgb(17 18 20 / 1) 100%
+    );
+  }
+
+  .fade-to-dark {
+    --fade-direction: to bottom;
+  }
+
+  .fade-to-light {
+    --fade-direction: to top;
+  }
+
+  .btn-light {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+    background: var(--papel);
+    color: var(--grafite);
+  }
+
+  .btn-light:hover {
+    background: var(--accent);
+  }
+
+  /* Sublinhado que cresce da esquerda. */
+  .hover-underline {
+    position: relative;
+  }
+
+  .hover-underline::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -6px 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Item de lista: a linha de baixo acende no azul e o conteúdo avança. */
+  .hover-row {
+    position: relative;
+  }
+
+  .hover-row::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-row:hover::after {
+    transform: scaleX(1);
+  }
+
+  .hover-row > * {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hover-row:hover > * {
+    transform: translateX(10px);
+  }
+
+  .hover-lift {
+    transition:
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 500ms ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px -28px rgb(17 18 20 / 0.55);
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2rem, 4.2vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+  }
+
+  .section {
+    padding-top: clamp(5rem, 11vw, 9.5rem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 600;
+    transition:
+      transform 250ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn-accent {
+    min-height: 3.25rem;
+    padding-inline: 1.75rem;
+    background: var(--accent);
+    color: var(--grafite);
+  }
+
+  .btn-accent:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-dark {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+    background: var(--grafite);
+    color: var(--papel);
+  }
+
+  .btn-dark:hover {
+    background: #2a2c31;
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-weight: 600;
+  }
+
+  .link-arrow span {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-arrow:hover span {
+    transform: translateX(6px);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    animation: blink 2.4s ease-in-out infinite;
+  }
 }
 
-.haze__blob--b {
-  width: min(64vw, 700px);
-  height: min(64vw, 700px);
-  top: 28%;
-  left: -22%;
-  background: radial-gradient(circle, rgba(90, 88, 82, 0.42) 0%, rgba(141, 138, 130, 0.2) 45%, transparent 72%);
-  filter: blur(120px);
-  opacity: 0.48;
+/* Abertura do hero: marca, clique do ponto, painel recolhe, menu entra. */
+@keyframes mark-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
 }
 
-.haze__blob--c {
-  width: min(56vw, 620px);
-  height: min(56vw, 620px);
-  top: 62%;
-  right: -10%;
-  background: radial-gradient(circle, rgba(48, 50, 56, 0.65) 0%, rgba(143, 164, 255, 0.1) 48%, transparent 72%);
-  filter: blur(110px);
-  opacity: 0.42;
+@keyframes dot-click {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.58);
+  }
+  70% {
+    transform: scale(1.24);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
-.haze__blob--d {
-  width: min(50vw, 560px);
-  height: min(50vw, 560px);
-  top: 88%;
-  left: 20%;
-  background: radial-gradient(circle, rgba(60, 62, 68, 0.5) 0%, rgba(47, 75, 255, 0.08) 50%, transparent 72%);
-  filter: blur(115px);
-  opacity: 0.4;
+@keyframes hero-split {
+  from {
+    width: 100%;
+  }
 }
 
-.haze__veil {
-  position: absolute;
-  inset: 0;
-  background: rgba(17, 18, 20, 0.28);
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
-.atmosphere {
+.hero-mark {
+  animation: mark-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-dot {
+  animation: dot-click 450ms ease-in-out 500ms both;
+}
+
+.nav-in {
+  animation: fade-in 700ms ease 2300ms both;
+}
+
+/* Círculo "kt." do fluxo: quem pulsa é um disco e um halo por trás, então
+   o texto de dentro fica parado e nítido. */
+@keyframes kt-disc {
+  50% {
+    scale: 1.12;
+  }
+}
+
+@keyframes kt-halo {
+  50% {
+    box-shadow: 0 0 60px 16px rgb(143 164 255 / 0.4);
+  }
+}
+
+.kt-pulse {
   position: relative;
   isolation: isolate;
 }
 
-.atmosphere::before {
+.kt-pulse::before,
+.kt-pulse::after {
   content: "";
-  pointer-events: none;
   position: absolute;
   inset: 0;
   z-index: -1;
-  opacity: 0.18;
-  background-image:
-    linear-gradient(rgba(195, 208, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(195, 208, 255, 0.045) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: linear-gradient(180deg, black 0%, black 55%, transparent 100%);
+  border-radius: 9999px;
 }
 
-.atmosphere::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse 70% 40% at 80% 8%, rgba(47, 75, 255, 0.12), transparent 60%),
-    radial-gradient(ellipse 55% 35% at 10% 35%, rgba(80, 82, 88, 0.28), transparent 65%),
-    radial-gradient(ellipse 60% 40% at 75% 70%, rgba(70, 72, 78, 0.22), transparent 65%),
-    radial-gradient(ellipse 50% 30% at 30% 92%, rgba(47, 75, 255, 0.08), transparent 70%);
+.kt-pulse::before {
+  background: var(--papel);
+  animation: kt-disc 4400ms ease-in-out infinite;
 }
 
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  opacity: 0.05;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+.kt-pulse::after {
+  z-index: -2;
+  box-shadow: 0 0 0 0 rgb(143 164 255 / 0);
+  animation: kt-halo 4400ms ease-in-out infinite;
 }
 
-.font-display {
-  font-family: var(--font-display), Georgia, serif;
-  letter-spacing: -0.035em;
-}
-
-.font-body {
-  font-family: var(--font-body), system-ui, sans-serif;
-}
-
-.font-mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-.section-shell {
-  width: min(1160px, calc(100% - 2rem));
-  margin-inline: auto;
-}
-
-.brand-mark {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 600;
-  letter-spacing: -0.035em;
-}
-
-.brand-dot {
-  color: var(--cobalto);
-}
-
-.panel {
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--surface) 94%, white 2%);
-  border-radius: 1.25rem;
-}
-
-.stripe-rail {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: min(18vw, 140px);
-  display: grid;
-  grid-template-columns: 5fr 4fr;
-  pointer-events: none;
-  opacity: 0.9;
-}
-
-.stripe-rail span:first-child {
-  background: var(--cobalto);
-}
-
-.stripe-rail span:last-child {
-  background: var(--ceu);
-}
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  background: var(--cobalto);
-  color: white;
-  font-weight: 600;
-  padding: 0.85rem 1.35rem;
-  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
-  box-shadow: 0 14px 34px -18px var(--glow-accent);
-}
-
-.btn-primary:hover {
-  background: var(--accent-deep);
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(246, 244, 239, 0.03);
-  color: var(--ink);
-  font-weight: 600;
-  padding: 0.85rem 1.35rem;
-  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
-}
-
-.btn-ghost:hover {
-  border-color: color-mix(in srgb, var(--cobalto-claro) 50%, transparent);
-  background: rgba(246, 244, 239, 0.06);
-  transform: translateY(-1px);
-}
-
-.btn-play {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--ink);
-  font-weight: 600;
-  transition: color 160ms ease;
-}
-
-.btn-play:hover {
-  color: var(--cobalto-claro);
-}
-
-.eyebrow {
-  color: var(--cobalto-claro);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-.status-dot {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--cobalto);
-  flex-shrink: 0;
-}
-
-@keyframes shimmer {
+/* Lema: nasce junto com o "kt." e some quando o painel recolhe. */
+@keyframes tagline {
   0% {
-    background-position: 200% 0;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.6em);
+  }
+  45%,
+  62% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
   }
   100% {
-    background-position: -200% 0;
+    opacity: 0;
+    filter: blur(8px);
+    transform: none;
+  }
+}
+
+.hero-tagline {
+  opacity: 0;
+  animation: tagline 2600ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes card-in {
+  from {
+    transform: translateX(-101%);
+  }
+}
+
+/*
+ * Palco escuro: um fundo só e um canvas só para o hero e a faixa abaixo.
+ * O palco inteiro é Grafite e o texto do hero fica num cartão claro: no
+ * desktop à esquerda, solto do menu e da faixa; no celular, abaixo do "kt.".
+ */
+.dark-stage {
+  --panel-h: max(54svh, 24rem);
+  position: relative;
+  background: var(--grafite);
+}
+
+.stage-card {
+  display: none;
+}
+
+.stage-rings {
+  /* As ondas se apagam até mais ou menos a metade da frase abaixo do hero. */
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 17rem), transparent calc(100% - 7.5rem));
+}
+
+@media (min-width: 48rem) {
+  .dark-stage {
+    --hero-h: max(100svh, 42rem);
+    --card-top: 6.75rem;
+    --card-bottom: 2.75rem;
+  }
+
+  .hero-panel {
+    animation: hero-split 900ms cubic-bezier(0.83, 0, 0.17, 1) 1500ms both;
+  }
+
+  /* Entra da esquerda no mesmo tempo em que o "kt." vai para a direita. */
+  .stage-card {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: var(--card-top);
+    width: 50%;
+    height: calc(var(--hero-h) - var(--card-top) - var(--card-bottom));
+    border-radius: 0 3rem 3rem 0;
+    background: var(--papel);
+    animation: card-in 900ms cubic-bezier(0.83, 0, 0.17, 1) 1500ms both;
+  }
+}
+
+/* No celular o cartão do texto surge depois do clique do ponto. */
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .hero-card {
+    animation: fade-in 700ms ease 1500ms both;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .status-dot,
+  .hero-tagline,
+  .kt-pulse::before,
+  .kt-pulse::after,
+  .hero-mark,
+  .hero-dot,
+  .hero-panel,
+  .stage-card,
+  .nav-in {
+    animation: none;
+  }
+  .btn,
+  .link-arrow span,
+  .hover-row > *,
+  .hover-row::after,
+  .hover-underline::after,
+  .hover-lift {
+    transition: none;
   }
 }
