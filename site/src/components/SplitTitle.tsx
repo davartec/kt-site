@@ -8,11 +8,43 @@ const word = {
   show: { y: 0, rotate: 0, transition: { duration: 1, ease: EASE } },
 };
 
+function tokenize(text: string) {
+  return text.split(" ").filter(Boolean).flatMap((chunk) => {
+    const split = chunk.match(/^(.*?)([.,!?;:]+)$/);
+    if (split?.[1]) return [split[1], split[2]];
+    return [chunk];
+  });
+}
+
+function glued(value: string) {
+  return /^[.,!?;:]+$/.test(value);
+}
+
+function markAccents(text: string, phrases: string[]) {
+  const words = tokenize(text).map((value) => ({ value, accent: false }));
+  const sequences = phrases
+    .map((phrase) => tokenize(phrase))
+    .filter((parts) => parts.length > 0)
+    .sort((a, b) => b.length - a.length);
+
+  for (let index = 0; index < words.length; index++) {
+    const match = sequences.find((parts) =>
+      parts.every((part, offset) => words[index + offset]?.value === part),
+    );
+    if (!match) continue;
+    for (let offset = 0; offset < match.length; offset++) words[index + offset].accent = true;
+    index += match.length - 1;
+  }
+
+  return words;
+}
+
 /** Título que entra palavra por palavra, de baixo de uma máscara. */
 export function SplitTitle({
   as = "h2",
   text,
   accent,
+  accents = [],
   className,
   delay = 0,
   eager = false,
@@ -21,6 +53,8 @@ export function SplitTitle({
   text: string;
   /** Palavras finais no azul da marca. */
   accent?: string;
+  /** Trechos no azul da marca, em qualquer ponto da frase. */
+  accents?: string[];
   className?: string;
   delay?: number;
   /** Anima ao carregar, mesmo fora da tela (usado na abertura do hero). */
@@ -29,15 +63,21 @@ export function SplitTitle({
   const reduce = useReducedMotion();
   const Tag = as;
   const MotionTag = motion[as];
-  const words = [
-    ...text.split(" ").map((value) => ({ value, accent: false })),
-    ...(accent ? accent.split(" ").map((value) => ({ value, accent: true })) : []),
-  ];
+  const trailing = accent ? tokenize(accent) : [];
+  const words = markAccents([text, ...trailing].join(" "), accents);
+  for (let index = words.length - trailing.length; index < words.length; index++) {
+    words[index].accent = true;
+  }
 
   if (reduce) {
     return (
       <Tag className={className}>
-        {text} {accent ? <span className="text-accent">{accent}</span> : null}
+        {words.map((item, index) => (
+          <span key={index}>
+            {index > 0 && !glued(item.value) ? " " : null}
+            {item.accent ? <span className="text-accent">{item.value}</span> : item.value}
+          </span>
+        ))}
       </Tag>
     );
   }
@@ -64,7 +104,8 @@ export function SplitTitle({
             >
               {item.value}
             </motion.span>
-          </span>{" "}
+          </span>
+          {words[index + 1] && glued(words[index + 1].value) ? null : " "}
         </span>
       ))}
     </MotionTag>

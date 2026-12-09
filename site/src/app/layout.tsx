@@ -7,6 +7,7 @@ const display = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 const title = "kt. · A gente cuida da migração";

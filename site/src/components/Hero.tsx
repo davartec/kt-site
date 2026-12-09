@@ -29,14 +29,15 @@ export function Hero() {
           as="h1"
           eager
           delay={2.1}
-          className="display text-[clamp(2.5rem,5.4vw,5.25rem)] leading-none tracking-[-0.04em]"
-          text="Calma, a gente cuida da"
-          accent="migração."
+          className="display text-[clamp(2.4rem,4.9vw,4.85rem)] leading-none tracking-[-0.04em]"
+          text="Nós cuidamos da sua conexão com o sistema financeiro"
+          accents={["conexão"]}
         />
         <Reveal eager delay={2.45}>
-          <p className="max-w-[440px] text-[clamp(1.0625rem,1.4vw,1.1875rem)] leading-[1.6] text-ink-2">
-            Quem já integra crédito ou Pix continua nas mesmas rotas. A KT
-            traduz para o novo provedor.
+          <p className="max-w-[440px] text-[clamp(1.15rem,1.6vw,1.3125rem)] leading-[1.6] text-ink-2">
+            Sua operação <span className="text-accent">NÃO PARA</span>, com a KT
+            você volta rapidamente a integrar com segurança crédito, Pix, TED e
+            muito mais, <span className="text-accent">SEM ATRITO!</span>
           </p>
         </Reveal>
         <Reveal eager delay={2.55} className="flex flex-wrap items-center gap-x-7 gap-y-4">

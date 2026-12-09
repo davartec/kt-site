@@ -6,7 +6,7 @@ import { HowItWorks } from "@/components/HowItWorks";
 import { Nav } from "@/components/Nav";
 import { Origem } from "@/components/Origem";
 import { HeroRings } from "@/components/HeroRings";
-import { WhatWeDo, WhatWeDoIntro } from "@/components/WhatWeDo";
+import { WhatWeDo } from "@/components/WhatWeDo";
 
 export default function Home() {
   return (
@@ -18,7 +18,6 @@ export default function Home() {
           <HeroRings />
           <div aria-hidden className="stage-card" />
           <Hero />
-          <WhatWeDoIntro />
         </div>
         <WhatWeDo />
         <HowItWorks />
