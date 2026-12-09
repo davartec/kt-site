@@ -14,8 +14,9 @@ const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (value: number) => 1 - Math.pow(1 - value, 3);
 
 /**
- * Contrato in → tradução KT → provedor out.
- * As rotas entram pela esquerda, convergem no centro e saem em azul.
+ * Seu sistema ⇄ conector KT ⇄ provedor financeiro.
+ * As chamadas entram pela esquerda, convergem no centro e saem em azul;
+ * parte dos pulsos faz o caminho de volta, levando a resposta.
  */
 export function FlowScene() {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -120,6 +121,8 @@ export function FlowScene() {
         to: (i * 3 + 2) % LANES,
         t: (i * 0.173) % 1,
         speed: 0.06 + (i % 5) * 0.01,
+        // Um em cada três faz o caminho de volta: a resposta do provedor.
+        back: i % 3 === 2,
       }));
 
       const tmp = new THREE.Vector3();
@@ -150,10 +153,11 @@ export function FlowScene() {
           const pulse = pulses[p];
           pulse.t = (pulse.t + pulse.speed * dt) % 1;
           for (let s = 0; s < TRAIL; s++) {
-            const t = pulse.t - s * 0.002;
+            const time = pulse.t - s * 0.002;
+            const t = pulse.back ? 1 - Math.max(0, time) : Math.max(0, time);
             const at = p * TRAIL + s;
-            const shown = t >= 0 && (t < 0.5 ? leftIn >= 1 : rightIn >= 1);
-            const point = sample(pulse, Math.max(0, t));
+            const shown = time >= 0 && (t < 0.5 ? leftIn >= 1 : rightIn >= 1);
+            const point = sample(pulse, Math.min(0.9999, t));
             positions.set([point.x, point.y, point.z], at * 3);
             const color = t < 0.5 ? ink : blue;
             const alpha = shown ? (s === 0 ? 1 : 0.5 * (1 - s / TRAIL)) : 0;

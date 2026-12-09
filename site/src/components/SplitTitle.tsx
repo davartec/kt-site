@@ -15,6 +15,7 @@ export function SplitTitle({
   accent,
   className,
   delay = 0,
+  eager = false,
 }: {
   as?: "h1" | "h2";
   text: string;
@@ -22,6 +23,8 @@ export function SplitTitle({
   accent?: string;
   className?: string;
   delay?: number;
+  /** Anima ao carregar, mesmo fora da tela (usado na abertura do hero). */
+  eager?: boolean;
 }) {
   const reduce = useReducedMotion();
   const Tag = as;
@@ -44,7 +47,8 @@ export function SplitTitle({
       className={className}
       aria-label={accent ? `${text} ${accent}` : text}
       initial="hidden"
-      whileInView="show"
+      animate={eager ? "show" : undefined}
+      whileInView={eager ? undefined : "show"}
       viewport={{ once: true, amount: 0.5 }}
       variants={{
         hidden: {},

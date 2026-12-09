@@ -10,18 +10,23 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  eager = false,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  /** Anima ao carregar, mesmo fora da tela (usado na abertura do hero). */
+  eager?: boolean;
 }) {
   const reduce = useReducedMotion();
+  const shown = { opacity: 1, y: 0, filter: "blur(0px)" };
 
   return (
     <motion.div
       className={className}
       initial={reduce ? false : { opacity: 0, y: 28, filter: "blur(8px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+      animate={eager ? shown : undefined}
+      whileInView={eager ? undefined : shown}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 1, delay, ease: EASE }}
     >

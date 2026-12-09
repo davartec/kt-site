@@ -24,21 +24,22 @@ export function Hero() {
         </p>
       </div>
 
-      <div className="flex min-w-0 flex-col justify-center gap-8 pt-10 pr-[clamp(1.5rem,4vw,4rem)] pb-16 pl-[max(1.5rem,calc((100vw-1160px)/2))] md:pt-[calc(var(--card-top)+2.5rem)] md:pb-[calc(var(--card-bottom)+2.5rem)]">
+      <div className="hero-card mx-4 flex min-w-0 flex-col justify-center gap-7 rounded-[2rem] bg-papel px-6 py-9 text-ink md:mx-0 md:gap-8 md:rounded-none md:bg-transparent md:pt-[calc(var(--card-top)+2.5rem)] md:pr-[clamp(1.5rem,4vw,4rem)] md:pb-[calc(var(--card-bottom)+2.5rem)] md:pl-[max(1.5rem,calc((100vw-1160px)/2))]">
         <SplitTitle
           as="h1"
+          eager
           delay={2.1}
-          className="display text-[clamp(2.75rem,5.4vw,5.25rem)] leading-none tracking-[-0.04em]"
-          text="Calma: a gente cuida da"
+          className="display text-[clamp(2.5rem,5.4vw,5.25rem)] leading-none tracking-[-0.04em]"
+          text="Calma, a gente cuida da"
           accent="migração."
         />
-        <Reveal delay={2.45}>
+        <Reveal eager delay={2.45}>
           <p className="max-w-[440px] text-[clamp(1.0625rem,1.4vw,1.1875rem)] leading-[1.6] text-ink-2">
             Quem já integra crédito ou Pix continua nas mesmas rotas. A KT
             traduz para o novo provedor.
           </p>
         </Reveal>
-        <Reveal delay={2.55} className="flex flex-wrap items-center gap-x-7 gap-y-4">
+        <Reveal eager delay={2.55} className="flex flex-wrap items-center gap-x-7 gap-y-4">
           <a href="mailto:contato@kttech.io" className="btn btn-accent">
             Começar migração
           </a>

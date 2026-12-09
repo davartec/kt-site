@@ -32,8 +32,9 @@
   --color-ink-3: var(--ink-3);
   --color-on-dark-soft: var(--on-dark-soft);
   --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Texto e rótulos usam a mesma Fraunces da logo. */
+  --font-sans: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-fraunces), Georgia, serif;
 }
 
 html {
@@ -341,20 +342,12 @@ h3 {
 
 /*
  * Palco escuro: um fundo só e um canvas só para o hero e a faixa abaixo.
- * No desktop o palco inteiro é Grafite e o texto do hero fica num cartão
- * claro, solto do menu em cima e da faixa embaixo.
+ * O palco inteiro é Grafite e o texto do hero fica num cartão claro: no
+ * desktop à esquerda, solto do menu e da faixa; no celular, abaixo do "kt.".
  */
 .dark-stage {
-  --panel-h: max(70svh, 30rem);
+  --panel-h: max(54svh, 24rem);
   position: relative;
-}
-
-.stage-panel-bg {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: var(--panel-h);
   background: var(--grafite);
 }
 
@@ -363,7 +356,7 @@ h3 {
 }
 
 .stage-rings {
-  clip-path: inset(0 0 calc(100% - var(--panel-h)) 0);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 16rem), transparent 100%);
 }
 
 @media (min-width: 48rem) {
@@ -371,11 +364,6 @@ h3 {
     --hero-h: max(100svh, 42rem);
     --card-top: 6.75rem;
     --card-bottom: 2.75rem;
-    background: var(--grafite);
-  }
-
-  .stage-panel-bg {
-    display: none;
   }
 
   .hero-panel {
@@ -394,10 +382,12 @@ h3 {
     background: var(--papel);
     animation: card-in 900ms cubic-bezier(0.83, 0, 0.17, 1) 1500ms both;
   }
+}
 
-  .stage-rings {
-    clip-path: none;
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 16rem), transparent 100%);
+/* No celular o cartão do texto surge depois do clique do ponto. */
+@media (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .hero-card {
+    animation: fade-in 700ms ease 1500ms both;
   }
 }
 

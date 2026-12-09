@@ -1,23 +1,12 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter, JetBrains_Mono } from "next/font/google";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 
+// A fonte da logo é a única da página: títulos, texto e rótulos.
 const display = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  weight: ["400", "600"],
-});
-
-const body = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
   weight: ["400", "500", "600"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-jetbrains",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 const title = "kt. · A gente cuida da migração";
@@ -46,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
+      className={`${display.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

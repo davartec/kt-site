@@ -3,7 +3,11 @@
 import { useEffect, useRef } from "react";
 
 const RINGS = 16;
-const BURST = 5;
+/** Quantas ondas o clique solta a mais, e a constante de tempo da freada. */
+const BURST_RINGS = 7;
+const BURST_TAU = 1.7;
+/** Ondas por segundo depois que o movimento assenta. */
+const DRIFT = 0.22;
 const ACCENT = "143,164,255";
 
 /**
@@ -12,7 +16,7 @@ const ACCENT = "143,164,255";
  *
  * O canvas cobre o hero e a faixa escura de "O que fazemos" de uma vez, para
  * o escuro ser um só. Ele nunca muda de tamanho: quem recorta a forma (tela
- * cheia na abertura, depois um "L") é o clip-path `.stage-rings` do CSS.
+ * inteira, sumindo no fim) é a máscara `.stage-rings` do CSS.
  */
 export function HeroRings() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -81,46 +85,26 @@ export function HeroRings() {
         startAt = time;
       }
 
-      // Abertura: poucas ondas, lentas e suaves, uma atrás da outra até as bordas.
-      const since = time - startAt;
-      let front = reduce ? 1 : 0;
+      // Um conjunto só de ondas: saem do ponto no clique, enchem a tela e
+      // vão perdendo velocidade até virar a deriva lenta. São as mesmas.
+      const since = reduce ? 90 : time - startAt;
+      // Sai rápido do clique e perde velocidade na mesma proporção, sempre,
+      // até assentar numa deriva bem lenta.
+      const burst = Math.exp(-since / BURST_TAU);
+      const flow = BURST_RINGS * (1 - burst) + since * DRIFT;
       ctx.strokeStyle = `rgb(${ACCENT})`;
-      for (let k = 0; !reduce && k < BURST; k++) {
-        const age = since - k * 0.5;
-        if (age <= 0) break;
-        const progress = Math.min(1, age / 4.2);
-        // Abre macio e vai perdendo velocidade, como onda em água parada.
-        const eased = Math.sin(progress * (Math.PI / 2));
-        if (k === 0) front = eased;
-        if (progress >= 1) continue;
-        const birth = Math.min(1, progress * 7);
-        const strength = birth * Math.pow(1 - progress, 1.5) * (1 - k * 0.12);
-        ctx.beginPath();
-        ctx.arc(cx, cy, r0 + eased * (max - r0), 0, Math.PI * 2);
-        ctx.globalAlpha = strength * 0.07;
-        ctx.lineWidth = 40;
-        ctx.stroke();
-        ctx.globalAlpha = strength * 0.55;
-        ctx.lineWidth = 1.25;
-        ctx.stroke();
-      }
-      const phase = (time * 0.045) % 1;
-      for (let i = 0; i < RINGS; i++) {
-        const f = (i + phase) / RINGS;
+      for (let i = Math.max(0, Math.ceil(flow - RINGS)); i <= flow; i++) {
+        const f = (flow - i) / RINGS;
         // Espaçamento cresce para fora; a onda nasce e some sem degrau.
-        const reach = Math.pow(f, 1.35);
-        if (reach > front) continue;
-        const radius = r0 + reach * (max - r0);
+        const radius = r0 + Math.pow(f, 1.35) * (max - r0);
         const alpha =
-          Math.sin(Math.min(1, f * 5) * (Math.PI / 2)) *
-          Math.pow(1 - f, 2.2) *
-          Math.min(1, (front - reach) * 3);
+          Math.sin(Math.min(1, f * 5) * (Math.PI / 2)) * Math.pow(1 - f, 2.2);
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.globalAlpha = alpha * 0.07;
-        ctx.lineWidth = 18;
+        ctx.lineWidth = 18 + burst * 8;
         ctx.stroke();
-        ctx.globalAlpha = alpha * 0.5;
+        ctx.globalAlpha = Math.min(1, alpha * (0.45 + burst * 0.15));
         ctx.lineWidth = 1;
         ctx.stroke();
       }
