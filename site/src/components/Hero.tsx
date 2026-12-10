@@ -38,24 +38,30 @@ export function Hero() {
         <SplitTitle
           as="h1"
           eager
-          delay={2.1}
+          delay={2.5}
           className="display text-[clamp(2.4rem,4.9vw,4.85rem)] leading-none tracking-[-0.04em]"
           text="Nós cuidamos da sua conexão com o sistema financeiro"
           accents={["conexão"]}
         />
-        <Reveal eager delay={2.45}>
+        <Reveal eager delay={2.85}>
           <p className="max-w-[440px] text-[clamp(1.15rem,1.6vw,1.3125rem)] leading-[1.6] text-ink-2">
-            Sua operação <span className="text-accent">NÃO PARA</span>, com a KT
-            você volta rapidamente a integrar com segurança crédito, Pix, TED e
-            muito mais, <span className="text-accent">SEM ATRITO!</span>
+            Com a KT sua operação{" "}
+            <span className="rounded-md bg-accent px-2 py-0.5 font-semibold whitespace-nowrap text-papel">
+              NÃO PARA
+            </span>
+            , você volta rapidamente a integrar com segurança crédito, Pix, TED e
+            muito mais,{" "}
+            <span className="rounded-md bg-accent px-2 py-0.5 font-semibold whitespace-nowrap text-papel">
+              SEM ATRITO
+            </span>
           </p>
         </Reveal>
-        <Reveal eager delay={2.55} className="flex flex-wrap items-center gap-x-7 gap-y-4">
-          <a href="mailto:contato@kttech.io" className="btn btn-accent">
-            Começar migração
+        <Reveal eager delay={2.95} className="flex flex-wrap items-center gap-x-4 gap-y-4">
+          <a href="#como-funciona" className="btn btn-outline text-[1.0625rem]">
+            Ver como funciona
           </a>
-          <a href="#como-funciona" className="link-arrow">
-            Ver como funciona <span aria-hidden>→</span>
+          <a href="mailto:contato@kttech.io" className="btn btn-accent text-[1.0625rem] !text-papel">
+            Começar migração
           </a>
         </Reveal>
       </div>

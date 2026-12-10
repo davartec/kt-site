@@ -1,8 +1,8 @@
 const LINKS = [
   { href: "#o-que-fazemos", label: "O que fazemos" },
   { href: "#como-funciona", label: "Como funciona" },
-  { href: "#para-quem", label: "Para quem" },
-  { href: "#sobre", label: "Sobre" },
+  { href: "#servicos", label: "Serviços" },
+  { href: "#sobre-nos", label: "Sobre a KT" },
 ];
 
 /**

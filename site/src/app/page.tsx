@@ -1,6 +1,5 @@
-import { About } from "@/components/About";
+import { About, SobreNos } from "@/components/About";
 import { Audience } from "@/components/Audience";
-import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
@@ -19,6 +18,7 @@ export default function Home() {
           <HeroRings />
           <div aria-hidden className="stage-card" />
           <Hero />
+          <SobreNos />
           <About />
         </div>
         <WhatWeDo />
@@ -28,7 +28,6 @@ export default function Home() {
       </main>
       <Nav />
       <div className="bg-grafite text-papel">
-        <Contact />
         <Footer />
       </div>
     </div>
